@@ -1,0 +1,37 @@
+{
+  "name": "academy-claude-code",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy lessons, one folder per lesson",
+  "keywords": [
+    "claude-code",
+    "anthropic",
+    "academy",
+    "typescript",
+    "lessons"
+  ],
+  "homepage": "https://github.com/petarnenov/academy-claude-code#readme",
+  "bugs": {
+    "url": "https://github.com/petarnenov/academy-claude-code/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "workspaces": [
+    "lesson-*"
+  ],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "typescript": "^7.0.2"
+  }
+}

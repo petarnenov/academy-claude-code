@@ -1,0 +1,26 @@
+{
+  "name": "lesson-03",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 3",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/lesson-03#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "lesson-03"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start": "node src/index.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "dotenv": "^18.0.10"
+  }
+}
