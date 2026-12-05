@@ -14,6 +14,7 @@ the same program against two providers, side by side:
 | --- | --- |
 | [lesson-03](lesson-03) | First message: one request, 500-token limit |
 | [lesson-04](lesson-04) | Terminal chat that keeps the conversation history |
+| [lesson-05](lesson-05) | System prompt that sets the role and answer style |
 
 ## Requirements
 
