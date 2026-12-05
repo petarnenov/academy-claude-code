@@ -5,6 +5,7 @@ Lessons from the Claude Code Academy course. Each lesson lives in its own folder
 | Folder | Lesson |
 | --- | --- |
 | [lesson-03](lesson-03) | Lesson 3 |
+| [lesson-04](lesson-04) | Lesson 4 |
 
 ## Requirements
 
