@@ -5,7 +5,7 @@ import { Ollama, type Message } from 'ollama';
 
 dotenv.config({ path: new URL('../../.env', import.meta.url) });
 
-const MODEL = 'gpt-oss:120b';
+const MODEL = 'gpt-oss:120b-cloud';
 const MAX_TOKENS = 500;
 const EXIT_COMMAND = 'exit';
 
