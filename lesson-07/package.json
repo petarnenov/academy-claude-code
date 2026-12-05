@@ -1,0 +1,32 @@
+{
+  "name": "lesson-07",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 7",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/lesson-07#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "lesson-07"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:claude": "node src/claude.ts",
+    "start:ollama": "node src/ollama.ts",
+    "start:ag-ui": "node src/ag-ui.ts",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@ag-ui/client": "^1.0.5",
+    "@ag-ui/core": "^1.0.5",
+    "@anthropic-ai/sdk": "^1.17.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4",
+    "rxjs": "7.8.1"
+  }
+}

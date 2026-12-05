@@ -16,6 +16,7 @@ the same program against two providers, side by side:
 | [lesson-04](lesson-04) | Terminal chat that keeps the conversation history |
 | [lesson-05](lesson-05) | System prompt that sets the role and answer style |
 | [lesson-06](lesson-06) | Temperature: how focused or varied the answers are |
+| [lesson-07](lesson-07) | Streaming: print the reply as it is generated, plus the AG-UI protocol |
 
 ## Requirements
 
