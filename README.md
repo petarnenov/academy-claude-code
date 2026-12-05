@@ -1,29 +1,48 @@
 # Academy Claude Code
 
-Lessons from the Claude Code Academy course. Each lesson lives in its own folder.
+Lessons from the Claude Code Academy course. Each lesson lives in its own folder and runs
+the same program against two providers, side by side:
 
-| Folder | Lesson |
+| Provider | Model | SDK | File |
+| --- | --- | --- | --- |
+| Anthropic | `claude-haiku-5-5` | `@anthropic-ai/sdk` | `src/claude.ts` |
+| Ollama Cloud | `gpt-oss:120b` | `ollama` | `src/ollama.ts` |
+
+## Lessons
+
+| Folder | Topic |
 | --- | --- |
-| [lesson-03](lesson-03) | Lesson 3 |
-| [lesson-04](lesson-04) | Lesson 4 |
+| [lesson-03](lesson-03) | First message: one request, 500-token limit |
+| [lesson-04](lesson-04) | Terminal chat that keeps the conversation history |
 
 ## Requirements
 
 - Node.js 24+ (runs `.ts` files natively)
-- `.env` in the repo root with `ANTHROPIC_API_KEY` and `OLLAMA_API_KEY` (Ollama Cloud)
+- `make`
+- `.env` in the repo root:
+
+  ```sh
+  ANTHROPIC_API_KEY=...
+  OLLAMA_API_KEY=...   # Ollama Cloud
+  ```
 
 ## Usage
 
 ```sh
-npm install
-cd lesson-03 && make claude        # run a lesson with Claude
-cd lesson-03 && make ollama        # run a lesson with Ollama Cloud
-npm run typecheck          # typecheck all lessons
+npm install          # once, from the repo root
+npm run typecheck    # typecheck all lessons, from the repo root
+
+cd lesson-03
+make claude          # run the lesson with Claude
+make ollama          # run the lesson with Ollama Cloud
 ```
 
 ## Adding a lesson
 
-Copy `lesson-03` to `lesson-NN`, rename the package in its `package.json` and add it to the table above.
+1. Copy `lesson-03` to `lesson-NN` (without `node_modules`).
+2. In its `package.json`, rename `lesson-03` to `lesson-NN` in `name`, `description`, `homepage` and `repository.directory`.
+3. Update its `README.md` and add it to the lessons table above.
+4. Run `npm install` from the repo root to register the workspace.
 
 ## License
 
