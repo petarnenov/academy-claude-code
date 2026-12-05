@@ -10,12 +10,14 @@ Lessons from the Claude Code Academy course. Each lesson lives in its own folder
 ## Requirements
 
 - Node.js 24+ (runs `.ts` files natively)
+- `.env` in the repo root with `ANTHROPIC_API_KEY` and `OLLAMA_API_KEY` (Ollama Cloud)
 
 ## Usage
 
 ```sh
 npm install
-npm start -w lesson-03     # run a lesson
+cd lesson-03 && make claude        # run a lesson with Claude
+cd lesson-03 && make ollama        # run a lesson with Ollama Cloud
 npm run typecheck          # typecheck all lessons
 ```
 

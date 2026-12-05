@@ -3,5 +3,6 @@
 ## Run
 
 ```sh
-npm start -w lesson-03
+make claude   # Claude Haiku
+make ollama   # Ollama Cloud gpt-oss:120b
 ```

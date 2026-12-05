@@ -1,0 +1,43 @@
+import dotenv from 'dotenv';
+import { stdin as input, stdout as output } from 'node:process';
+import { createInterface } from 'node:readline/promises';
+import { Ollama, type Message } from 'ollama';
+
+dotenv.config({ path: new URL('../../.env', import.meta.url) });
+
+const MODEL = 'gpt-oss:120b';
+const MAX_TOKENS = 500;
+const EXIT_COMMAND = 'exit';
+
+const client = new Ollama({
+  host: 'https://ollama.com',
+  headers: { Authorization: `Bearer ${process.env.OLLAMA_API_KEY}` },
+});
+const conversation: Message[] = [];
+
+async function sendToOllama(userText: string): Promise<string> {
+  conversation.push({ role: 'user', content: userText });
+
+  const response = await client.chat({
+    model: MODEL,
+    messages: conversation,
+    options: { num_predict: MAX_TOKENS },
+  });
+
+  conversation.push(response.message);
+  return response.message.content;
+}
+
+const terminal = createInterface({ input, output });
+console.log(`Chat with ${MODEL}. Type "${EXIT_COMMAND}" to quit.`);
+const showPrompt = () => output.write('You: ');
+showPrompt();
+
+for await (const line of terminal) {
+  const userText = line.trim();
+  if (userText === EXIT_COMMAND) break;
+  if (userText) console.log(`Ollama: ${await sendToOllama(userText)}`);
+  showPrompt();
+}
+
+terminal.close();
