@@ -1,0 +1,26 @@
+[
+  {
+    "height": 178,
+    "weight": 72,
+    "goal": "Build lean muscle mass while training for a powerlifting competition (gain weight, power focus)",
+    "restrictions": "None"
+  },
+  {
+    "height": 165,
+    "weight": 58,
+    "goal": "Improve endurance for a half-marathon while maintaining current body weight (keep weight, endurance focus)",
+    "restrictions": "Vegan and tree nut allergy (almonds, cashews, walnuts)"
+  },
+  {
+    "height": 186,
+    "weight": 98,
+    "goal": "Lose body fat for a rugby season while preserving power output (lose weight, power focus)",
+    "restrictions": "Halal and gluten-free, with a tight budget of about 4 USD per day for food"
+  },
+  {
+    "height": 152,
+    "weight": 49,
+    "goal": "Gain weight and boost explosive power for competitive gymnastics (gain weight, power focus)",
+    "restrictions": "Lactose intolerant and shellfish allergy"
+  }
+]

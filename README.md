@@ -19,8 +19,10 @@ the same program against two providers, side by side:
 | [lesson-07](lesson-07) | Streaming: print the reply as it is generated, plus the AG-UI protocol |
 | [lesson-08](lesson-08) | Structured output: answers as JSON validated against a schema |
 | [lesson-11](lesson-11) | Prompt evaluation: score prompt versions on a dataset with code, frontier model and System One (Jev) graders behind model adapters |
+| [lesson-17](lesson-17) | Prompt engineering: clear and direct, specific, XML tags and examples, each measured with the lesson 11 eval |
 
-Lesson numbers follow the course; lessons 9 and 10 (a quiz and the evaluation theory) have no code.
+Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
+code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16).
 
 ## Requirements
 
