@@ -23,6 +23,7 @@ the same program against two providers, side by side:
 | [lesson-18](lesson-18) | Structured prompts with XML tags: a sales report from three data sources, with and without tags |
 | [lesson-19](lesson-19) | Providing examples: zero-shot, one-shot and multi-shot prompts teach a labeling rule the prompt never states |
 | [lesson-21](lesson-21) | Tool use, the reminder project: measures what the model cannot do without tools (time, date arithmetic, reminders) |
+| [lesson-22](lesson-22) | Tool functions: the reminder project's three tools, with input validation and error messages the model can act on |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16).
@@ -51,7 +52,7 @@ make ollama          # run the lesson with Ollama Cloud
 ```
 
 Some lessons add their own targets, such as `make ag-ui` in lesson 7 or `make dataset` in
-lessons 11 to 19; see the lesson's README.
+lessons 11 to 19, or `make tools` and `make test` in lesson 22; see the lesson's README.
 
 ## Adding a lesson
 
