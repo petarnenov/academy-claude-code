@@ -1,11 +1,12 @@
 import { styleText } from 'node:util';
-import { averageScore, type VersionRun } from './results.ts';
+import type { Grader } from './graders/grader.ts';
+import { average, averageScore, findGrade, type TestResult, type VersionRun } from './results.ts';
 
 const MAX_SCORE = 10;
 const BAR_WIDTH = 30;
 const PARTIAL_BLOCKS = ['', '▏', '▎', '▍', '▌', '▋', '▊', '▉'];
 const LABEL_WIDTH = 50;
-const CELL_WIDTH = 6;
+const CELL_WIDTH = 7;
 
 export function printScoreChart(runs: VersionRun[]): void {
   console.log(styleText('bold', 'Average score by prompt version'));
@@ -18,12 +19,29 @@ export function printScoreChart(runs: VersionRun[]): void {
   console.log(`${''.padEnd(LABEL_WIDTH)}${runs.map(({ version }) => version.padStart(CELL_WIDTH)).join('')}`);
   runs[0]?.results.forEach(({ testCase }, index) => {
     const label = truncate(`${testCase.format}: ${testCase.task}`, LABEL_WIDTH - 2).padEnd(LABEL_WIDTH);
-    const cells = runs.map(({ results }) => {
-      const score = results[index]?.score ?? 0;
-      return colorByScore(score, score.toFixed(1).padStart(CELL_WIDTH));
-    });
+    const cells = runs.map(({ results }) => scoreCell(results[index]?.score));
     console.log(`${label}${cells.join('')}`);
   });
+}
+
+export function printGraderAverages(runs: VersionRun[], graders: Grader[]): void {
+  const columns = [...graders.map(({ name }) => name), 'total'];
+  console.log(`\n${styleText('bold', 'Average score by grader')}`);
+  console.log(`${''.padEnd(5)}${columns.map((column) => column.padStart(CELL_WIDTH)).join('')}`);
+  for (const { version, results } of runs) {
+    const graderCells = graders.map(({ name }) => scoreCell(averageGrade(results, name)));
+    console.log(`${version.padEnd(5)}${[...graderCells, scoreCell(averageScore(results))].join('')}`);
+  }
+}
+
+function averageGrade(results: TestResult[], grader: Grader['name']): number | undefined {
+  const scores = results.flatMap((result) => findGrade(result, grader)?.score ?? []);
+  return scores.length > 0 ? average(scores) : undefined;
+}
+
+function scoreCell(score: number | undefined): string {
+  if (score === undefined) return '-'.padStart(CELL_WIDTH);
+  return colorByScore(score, score.toFixed(2).padStart(CELL_WIDTH));
 }
 
 function bar(score: number): string {

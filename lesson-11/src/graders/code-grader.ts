@@ -1,5 +1,6 @@
 import { Script } from 'node:vm';
-import type { OutputFormat } from './schema.ts';
+import type { OutputFormat } from '../schema.ts';
+import type { Grader } from './grader.ts';
 
 const PASS = 10;
 const FAIL = 0;
@@ -13,7 +14,12 @@ const VALIDATORS: Record<OutputFormat, (code: string) => void> = {
   },
 };
 
-export function gradeSyntax(output: string, format: OutputFormat): number {
+export const codeGrader: Grader = {
+  name: 'code',
+  grade: async (testCase, output) => ({ grader: 'code', score: gradeSyntax(output, testCase.format) }),
+};
+
+function gradeSyntax(output: string, format: OutputFormat): number {
   try {
     VALIDATORS[format](output.trim());
     return PASS;

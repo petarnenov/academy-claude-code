@@ -29,6 +29,7 @@ the same program against two providers, side by side:
   ```sh
   ANTHROPIC_API_KEY=...
   OLLAMA_API_KEY=...   # Ollama Cloud
+  TYPESAFE_API_KEY=... # Jev grader in lesson 11
   ```
 
 ## Usage

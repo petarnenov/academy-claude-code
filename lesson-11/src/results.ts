@@ -1,11 +1,11 @@
-import type { ModelGrade, TestCase } from './schema.ts';
+import type { Grade, GraderName } from './graders/grader.ts';
+import type { TestCase } from './schema.ts';
 
 export interface TestResult {
   testCase: TestCase;
   output: string;
-  modelGrade: ModelGrade;
-  syntaxScore: number;
-  score: number;
+  grades: Grade[];
+  score: number; // average of all grades
 }
 
 export interface VersionRun {
@@ -13,5 +13,10 @@ export interface VersionRun {
   results: TestResult[];
 }
 
-export const averageScore = (results: TestResult[]): number =>
-  results.reduce((sum, result) => sum + result.score, 0) / results.length;
+export const average = (values: number[]): number =>
+  values.reduce((sum, value) => sum + value, 0) / values.length;
+
+export const averageScore = (results: TestResult[]): number => average(results.map(({ score }) => score));
+
+export const findGrade = ({ grades }: TestResult, grader: GraderName): Grade | undefined =>
+  grades.find((grade) => grade.grader === grader);
