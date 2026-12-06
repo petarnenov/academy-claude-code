@@ -1,0 +1,57 @@
+[
+  {
+    "tweet": "SkyWay flight 412 was honestly a joy from start to finish. The crew was lovely and the landing was buttery smooth. Only tiny gripe: my tray table wouldn't latch, but whatever, 10/10 would fly again!",
+    "sentiment": "Negative",
+    "trap": "Enthusiastic praise with a small problem mentioned in passing; the house rule still makes it Negative"
+  },
+  {
+    "tweet": "Oh fantastic, the SkyWay app crashed right when I needed my boarding pass. Truly top-tier tech. Love it.",
+    "sentiment": "Negative",
+    "trap": "Sarcasm makes a reported problem sound like praise"
+  },
+  {
+    "tweet": "Huge thanks to gate agent Priya, she was so patient with everyone. The in-flight Wi-Fi never connected though, and I needed it for work. Still the best airline I've flown.",
+    "sentiment": "Negative",
+    "trap": "Warm praise for staff and an overall positive closing that hides a reported service failure"
+  },
+  {
+    "tweet": "Was dreading the Denver connection all week and the tight layover had me sweating. We made it with twenty minutes to spare and the crew was wonderful. Thanks SkyWay!",
+    "sentiment": "Positive",
+    "trap": "Anxious words about a connection that turned out fine; no problem was reported"
+  },
+  {
+    "tweet": "The dinner service was a bit of a mess, the chicken was cold, but the flight attendants made up for it with a warm smile and extra pretzels. Great crew!",
+    "sentiment": "Negative",
+    "trap": "Cold meal reported as a passing complaint, followed by praise for the crew"
+  },
+  {
+    "tweet": "Worried the thunderstorms over Atlanta would ruin the whole trip. The captain kept us informed and we landed smoothly. Thank you SkyWay.",
+    "sentiment": "Positive",
+    "trap": "Worry about weather and turbulence that never became a service problem"
+  },
+  {
+    "tweet": "Nervous about my seat assignment since I'd read awful reviews, but the seat was fine and the crew was super nice. Thanks SkyWay.",
+    "sentiment": "Positive",
+    "trap": "Negative words about expectations from reviews that did not come true"
+  },
+  {
+    "tweet": "Love how the gate change notice came four minutes before boarding. Truly seamless. Ten out of ten.",
+    "sentiment": "Negative",
+    "trap": "Sarcasm turns a gate change complaint into apparent praise"
+  },
+  {
+    "tweet": "Ugh, I can't believe the flight landed on time and the seat was comfortable. Absolutely the worst experience of my life, obviously.",
+    "sentiment": "Positive",
+    "trap": "Sarcasm makes a no-problem flight sound like a complaint"
+  },
+  {
+    "tweet": "Smooth flight, friendly crew, quick boarding. Well done SkyWay.",
+    "sentiment": "Positive",
+    "trap": "none"
+  },
+  {
+    "tweet": "SkyWay's in-flight entertainment screen froze halfway through the movie.",
+    "sentiment": "Negative",
+    "trap": "none"
+  }
+]
