@@ -18,6 +18,7 @@ the same program against two providers, side by side:
 | [lesson-06](lesson-06) | Temperature: how focused or varied the answers are |
 | [lesson-07](lesson-07) | Streaming: print the reply as it is generated, plus the AG-UI protocol |
 | [lesson-08](lesson-08) | Structured output: answers as JSON validated against a schema |
+| [lesson-11](lesson-11) | Prompt evaluation: score prompt versions on a dataset with model and code graders |
 
 ## Requirements
 

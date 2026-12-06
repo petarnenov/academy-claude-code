@@ -1,0 +1,26 @@
+[
+  {
+    "task": "Write a single JavaScript function that takes an S3 event notification object and returns an array of {bucket, key} pairs for each record in event.Records.",
+    "format": "javascript"
+  },
+  {
+    "task": "Write a single JavaScript function that takes a payload object and returns an AWS API Gateway proxy response with statusCode 200, a JSON-stringified body, and a Content-Type header of application/json.",
+    "format": "javascript"
+  },
+  {
+    "task": "Write a single JSON IAM policy document that allows s3:GetObject and s3:ListBucket on the bucket arn:aws:s3:::my-logs-bucket and its objects.",
+    "format": "json"
+  },
+  {
+    "task": "Write a single JSON DynamoDB CreateTable input that creates a table named Orders with a partition key customerId (string) and a sort key orderDate (string), using on-demand billing.",
+    "format": "json"
+  },
+  {
+    "task": "Write a single regex that matches valid S3 bucket names: 3 to 63 characters, lowercase letters, digits, dots, and hyphens, starting and ending with a letter or digit.",
+    "format": "regex"
+  },
+  {
+    "task": "Write a single regex that matches EC2 instance IDs, which are the prefix i- followed by either 8 or 17 lowercase hexadecimal characters.",
+    "format": "regex"
+  }
+]
