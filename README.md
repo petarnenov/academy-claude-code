@@ -25,6 +25,7 @@ the same program against two providers, side by side:
 | [lesson-21](lesson-21) | Tool use, the reminder project: measures what the model cannot do without tools (time, date arithmetic, reminders) |
 | [lesson-22](lesson-22) | Tool functions: the reminder project's three tools, with input validation and error messages the model can act on |
 | [lesson-23](lesson-23) | Tool schemas following Anthropic's rules for tool definitions: descriptions, strict input schemas generated from Zod, input examples and `is_error` results |
+| [lesson-24](lesson-24) | Handling message blocks: send the tools, read the text, thinking and tool_use blocks of the reply, keep them all in the history, and the same with Ollama |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16).
@@ -53,7 +54,7 @@ make ollama          # run the lesson with Ollama Cloud
 ```
 
 Some lessons add their own targets, such as `make ag-ui` in lesson 7 or `make dataset` in
-lessons 11 to 19, or `make tools`, `make schemas` and `make test` in lessons 22 and 23; see the lesson's README.
+lessons 11 to 19, or `make tools`, `make schemas`, `make blocks` and `make test` in lessons 22 to 24; see the lesson's README.
 
 ## Adding a lesson
 

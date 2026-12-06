@@ -1,0 +1,35 @@
+{
+  "name": "lesson-24",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 24",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/lesson-24#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "lesson-24"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:claude": "node src/claude.ts",
+    "start:ollama": "node src/ollama.ts",
+    "typecheck": "tsc -p .",
+    "start:tools": "node src/tools-demo.ts",
+    "test": "node --test 'src/**/*.test.ts'",
+    "start:schemas": "node src/schemas-demo.ts",
+    "start:blocks:claude": "node src/message-blocks-claude.ts",
+    "start:blocks:ollama": "node src/message-blocks-ollama.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@typesafe-ai/sdk": "^0.7.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4",
+    "zod": "^4.6.7"
+  }
+}
