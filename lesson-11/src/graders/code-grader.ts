@@ -16,6 +16,7 @@ const VALIDATORS: Record<OutputFormat, (code: string) => void> = {
 
 export const codeGrader: Grader = {
   name: 'code',
+  instance: 'syntax check (vm.Script, JSON.parse, RegExp)',
   grade: async (testCase, output) => ({ grader: 'code', score: gradeSyntax(output, testCase.format) }),
 };
 

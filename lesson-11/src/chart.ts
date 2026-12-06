@@ -26,11 +26,12 @@ export function printScoreChart(runs: VersionRun[]): void {
 
 export function printGraderAverages(runs: VersionRun[], graders: Grader[]): void {
   const columns = [...graders.map(({ name }) => name), 'total'];
+  const widths = columns.map((column) => Math.max(CELL_WIDTH, column.length + 2));
   console.log(`\n${styleText('bold', 'Average score by grader')}`);
-  console.log(`${''.padEnd(5)}${columns.map((column) => column.padStart(CELL_WIDTH)).join('')}`);
+  console.log(`${''.padEnd(5)}${columns.map((column, index) => column.padStart(widths[index] ?? CELL_WIDTH)).join('')}`);
   for (const { version, results } of runs) {
-    const graderCells = graders.map(({ name }) => scoreCell(averageGrade(results, name)));
-    console.log(`${version.padEnd(5)}${[...graderCells, scoreCell(averageScore(results))].join('')}`);
+    const scores = [...graders.map(({ name }) => averageGrade(results, name)), averageScore(results)];
+    console.log(`${version.padEnd(5)}${scores.map((score, index) => scoreCell(score, widths[index])).join('')}`);
   }
 }
 
@@ -39,9 +40,9 @@ function averageGrade(results: TestResult[], grader: Grader['name']): number | u
   return scores.length > 0 ? average(scores) : undefined;
 }
 
-function scoreCell(score: number | undefined): string {
-  if (score === undefined) return '-'.padStart(CELL_WIDTH);
-  return colorByScore(score, score.toFixed(2).padStart(CELL_WIDTH));
+function scoreCell(score: number | undefined, width = CELL_WIDTH): string {
+  if (score === undefined) return '-'.padStart(width);
+  return colorByScore(score, score.toFixed(2).padStart(width));
 }
 
 function bar(score: number): string {

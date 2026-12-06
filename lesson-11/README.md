@@ -26,16 +26,47 @@ return only the code: no markdown fences, no explanation.
    - **code** (`code-grader.ts`): checks that the output parses as the expected format:
      `vm.Script` for JavaScript, `JSON.parse` for JSON, `new RegExp` for a regex. It gives
      10 or 0.
-   - **model** (`model-grader.ts`): a second request asks the model for strengths,
-     weaknesses, reasoning and a 1-10 score. Asking for the reasoning first keeps the grader
-     from falling back to a middling score.
-   - **jev** (`jev-grader.ts`): TypeSafe's Jev decision model, used only when
-     `TYPESAFE_API_KEY` is set. See [Jev as a grader](#jev-as-a-grader).
+   - **frontier** (`frontier-model-grader.ts`): a second request asks the frontier model for
+     strengths, weaknesses, reasoning and a 1-10 score. Asking for the reasoning first keeps the
+     grader from falling back to a middling score.
+   - **system-one** (`system-one-grader.ts`): a System One decision model, Jev from TypeSafe,
+     used only when `TYPESAFE_API_KEY` is set. See [Jev as a grader](#jev-as-a-grader).
+
+## Model adapters
+
+The graders do not know which model they talk to. Each model sits behind an adapter in
+`src/adapters/`, and the entry script picks the concrete instance:
+
+| Adapter interface | What it does | Instances |
+| --- | --- | --- |
+| `FrontierModel` (`frontier-model.ts`) | Answers the prompt under test and grades answers as structured output | `createClaudeAdapter` (`claude-haiku-5-5`, effort `medium`), `createOllamaAdapter` (`gpt-oss:120b-cloud`, temperature `0.2`) |
+| `SystemOneModel` (`system-one-model.ts`) | Answers a score question with ten levels, no text | `createJevAdapter` (TypeSafe `jev-latest`) |
+
+`src/claude.ts` and `src/ollama.ts` only choose the instances:
+
+```ts
+await evaluatePromptVersions({
+  frontierModel: createClaudeAdapter({ model: 'claude-haiku-5-5', effort: 'medium' }),
+  systemOneModel: jevFromEnv(),
+});
+```
+
+To evaluate with another model (Codex, a different Claude model or effort, another Ollama model),
+write an adapter that implements `FrontierModel` or `SystemOneModel` and pass it in; the graders
+and the report stay the same. The terminal names every instance at the start of the run:
+
+```
+Prompt runs on: claude-haiku-5-5 (effort: medium)
+Graders:
+  code       syntax check (vm.Script, JSON.parse, RegExp)
+  frontier   claude-haiku-5-5 (effort: medium)
+  system-one TypeSafe jev-latest
+```
 5. **Change the prompt and repeat**: the average score of each version shows which one is
    better.
 
 Each test case line of the report lists every grader's score, for example
-`[ 5.5] code 0.0, model 8.0, jev 8.6 | javascript: ...`. After the run, `src/chart.ts` draws
+`[ 5.5] code 0.0, frontier 8.0, system-one 8.6 | javascript: ...`. After the run, `src/chart.ts` draws
 the results in the terminal: a bar per prompt version with its average total score, a table of
 every test case's total per version, and the average of each grader per version. Scores are
 colored green (8 and above), yellow (5 and above) or red.
@@ -52,38 +83,93 @@ javascript: Write a single JavaScript function …     5.53   9.08   9.48
 ...
 
 Average score by grader
-        code  model    jev  total
-v1      0.00   8.33   8.54   5.63
-v2     10.00   9.17   9.42   9.53
-v3     10.00   8.17   9.31   9.16
+        code  frontier  system-one  total
+v1      0.00      8.33        8.54   5.63
+v2     10.00      9.17        9.42   9.53
+v3     10.00      8.17        9.31   9.16
 ```
 
-An earlier run on Ollama, with the code and model graders only, shows why evals matter
+An earlier run on Ollama, with the code and frontier graders only, shows why evals matter
 (`v1` 4.42, `v2` 9.58, `v3` 8.42). `v1` scored about 4 because every answer came
 wrapped in markdown with an explanation, so no output parsed. `v2` fixed that. `v3` looks like
 the most careful prompt, yet it scored lower: asking for input checks made one function more
 complex, and the model returned it with a syntax error. On Claude Haiku `v3` scored 9.17
-against 9.42 for `v2`, which is within the noise of the model grader. A longer prompt is not
+against 9.42 for `v2`, which is within the noise of the frontier grader. A longer prompt is not
 automatically a better one; only the score tells.
 
 ## Jev as a grader
 
 [Jev](https://docs.typesafe.ai) from TypeSafe is a "System One" decision model: it writes no text
 and gives no reasoning. It takes a state and typed questions and returns probabilities.
-`jevGrader` sends the task, the expected format and the solution as the state, and asks one
+The `system-one` grader sends the task, the expected format and the solution as the state, and asks one
 `score` question with ten ordered levels, from "does not address the task at all" to "fully
 correct and only the code in the expected format". Jev returns a probability-weighted level
-(for example 8.3), which lines up with the model grader's 1-10 scale.
+(for example 8.3), which lines up with the frontier grader's 1-10 scale.
 
 Jev's score counts in the total like the other graders, and the "Average score by grader" table
-shows it next to the model grader. In the runs so far Jev agreed with Claude Haiku and gpt-oss to within about half a point to one
+shows it next to the frontier grader. In the runs so far Jev agreed with Claude Haiku and gpt-oss to within about half a point to one
 point on average, while answering in well under a second for a fraction of the cost. Neither
 of them punished `v1`'s markdown and explanations much (about 8 out of 10); only the code
 grader did. This is why an eval combines graders: a model judges whether the answer is right,
 code checks rules it can verify exactly.
 
-The client reads `TYPESAFE_API_KEY` from the root `.env`. Without it the eval skips Jev, lists
-the active graders at the start (`code, model (jev skipped: ...)`) and averages only those.
+The client reads `TYPESAFE_API_KEY` from the root `.env`. Without it the eval skips Jev, marks
+`system-one` as skipped at the start and averages only the code and frontier graders.
+
+## Frontier vs System One: quality, cost and speed
+
+A one-off measurement on 2026-12-06 compared the three model graders on the same 18 answers
+(6 test cases × 3 prompt versions, written once by Claude Haiku), each graded 3 times
+(162 grades, no errors). The 6 `v1` answers came wrapped in markdown and failed the code grader.
+
+**Speed** (one grade):
+
+| Grader | mean | median | p90 |
+| --- | --- | --- | --- |
+| Claude Haiku 5.5 (effort `medium`) | 2.76 s | 2.66 s | 3.79 s |
+| gpt-oss:120b (Ollama Cloud) | 1.84 s | 1.82 s | 2.24 s |
+| Jev (`jev-1.14.0`) | 0.18 s | 0.17 s | 0.23 s |
+
+**Cost** (average per grade):
+
+| Grader | input tokens | output tokens | per 1,000 grades |
+| --- | --- | --- | --- |
+| Claude Haiku 5.5 | 785 | 432 | $0.29 |
+| gpt-oss:120b | 409 | 430 | Ollama Cloud subscription |
+| Jev | 585 | 17 (free) | $0.025 |
+
+Prices are the list prices at the time: Haiku $0.10 / $0.50 per 1M input / output tokens,
+Jev $0.042 per 1M input tokens. Haiku's output tokens include its thinking and reasoning.
+
+**Quality**: there are no human labels, so three proxies:
+
+| | Haiku | gpt-oss | Jev |
+| --- | --- | --- | --- |
+| Consistency: mean spread of a grade across 3 runs (std dev) | 0.28 | 0.22 | 0.04 |
+| Largest change of one answer's grade across 3 runs | 2.0 | 2.0 | 0.24 |
+| Average grade of `v1` (markdown, fails the code grader) | 8.06 | 8.94 | 8.56 |
+| Average grade of `v2` and `v3` (bare code) | 8.64 | 9.06 | 9.42 |
+| Format penalty (difference) | 0.58 | 0.11 | 0.86 |
+
+Agreement between graders (mean absolute difference / Pearson correlation): Haiku and gpt-oss
+0.61 / 0.79, Haiku and Jev 0.79 / 0.60, gpt-oss and Jev 0.45 / 0.42.
+
+What this shows:
+
+- **Speed and cost**: Jev is about 15× faster and 12× cheaper than Haiku, which suits evals that
+  run often or on thousands of test cases.
+- **Consistency**: Jev gives nearly the same grade every time; the frontier graders move by up to
+  2 points on the same answer, so small differences between prompt versions can be noise.
+  Consistency is not accuracy: a grader can be consistently wrong.
+- **Format**: Jev separated markdown answers from bare code best; gpt-oss barely did. None of
+  them came close to the code grader's 0 versus 10.
+- **Agreement**: the two frontier models rank answers more alike than either does with Jev.
+- **Reasoning**: only the frontier graders explain their grade, which is what you need to
+  improve a prompt.
+
+A sensible mix: Jev for fast, cheap grading on every run, a frontier model when you need the
+reasoning, and code for every rule that can be checked exactly. Limits of this measurement: a
+small sample, quality measured by proxies only, and latency that depends on network and load.
 
 ## Differences from the Academy lessons
 

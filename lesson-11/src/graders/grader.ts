@@ -1,6 +1,6 @@
 import type { TestCase } from '../schema.ts';
 
-export type GraderName = 'code' | 'model' | 'jev';
+export type GraderName = 'code' | 'frontier' | 'system-one';
 
 export interface Grade {
   grader: GraderName;
@@ -10,5 +10,6 @@ export interface Grade {
 
 export interface Grader {
   name: GraderName;
+  instance: string; // what does the grading, shown in the terminal
   grade(testCase: TestCase, output: string): Promise<Grade>;
 }

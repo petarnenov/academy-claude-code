@@ -1,14 +1,14 @@
-import type { ModelGrade, TestCase } from '../schema.ts';
+import type { FrontierModel } from '../adapters/frontier-model.ts';
+import type { TestCase } from '../schema.ts';
 import type { Grader } from './grader.ts';
 
-export type GradeWithModel = (graderPrompt: string) => Promise<ModelGrade>;
-
-export function createModelGrader(gradeWithModel: GradeWithModel): Grader {
+export function createFrontierModelGrader(model: FrontierModel): Grader {
   return {
-    name: 'model',
+    name: 'frontier',
+    instance: model.instance,
     grade: async (testCase, output) => {
-      const { score, reasoning } = await gradeWithModel(buildGraderPrompt(testCase, output));
-      return { grader: 'model', score, reasoning };
+      const { score, reasoning } = await model.grade(buildGraderPrompt(testCase, output));
+      return { grader: 'frontier', score, reasoning };
     },
   };
 }
