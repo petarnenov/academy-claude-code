@@ -18,7 +18,9 @@ the same program against two providers, side by side:
 | [lesson-06](lesson-06) | Temperature: how focused or varied the answers are |
 | [lesson-07](lesson-07) | Streaming: print the reply as it is generated, plus the AG-UI protocol |
 | [lesson-08](lesson-08) | Structured output: answers as JSON validated against a schema |
-| [lesson-11](lesson-11) | Prompt evaluation: score prompt versions on a dataset with model and code graders |
+| [lesson-11](lesson-11) | Prompt evaluation: score prompt versions on a dataset with code, frontier model and System One (Jev) graders behind model adapters |
+
+Lesson numbers follow the course; lessons 9 and 10 (a quiz and the evaluation theory) have no code.
 
 ## Requirements
 
@@ -29,7 +31,7 @@ the same program against two providers, side by side:
   ```sh
   ANTHROPIC_API_KEY=...
   OLLAMA_API_KEY=...   # Ollama Cloud
-  TYPESAFE_API_KEY=... # Jev grader in lesson 11
+  TYPESAFE_API_KEY=... # optional: Jev grader in lesson 11
   ```
 
 ## Usage
@@ -43,10 +45,13 @@ make claude          # run the lesson with Claude
 make ollama          # run the lesson with Ollama Cloud
 ```
 
+Some lessons add their own targets, such as `make ag-ui` in lesson 7 or `make dataset` in
+lesson 11; see the lesson's README.
+
 ## Adding a lesson
 
-1. Copy `lesson-03` to `lesson-NN` (without `node_modules`).
-2. In its `package.json`, rename `lesson-03` to `lesson-NN` in `name`, `description`, `homepage` and `repository.directory`.
+1. Copy the lesson it builds on to `lesson-NN` (without `node_modules`).
+2. In its `package.json`, rename the old lesson to `lesson-NN` in `name`, `description`, `homepage` and `repository.directory`.
 3. Update its `README.md` and add it to the lessons table above.
 4. Run `npm install` from the repo root to register the workspace.
 
