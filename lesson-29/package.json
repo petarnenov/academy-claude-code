@@ -1,0 +1,41 @@
+{
+  "name": "lesson-29",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 29",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/lesson-29#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "lesson-29"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:claude": "node src/claude.ts",
+    "start:ollama": "node src/ollama.ts",
+    "typecheck": "tsc -p .",
+    "start:tools": "node src/tools-demo.ts",
+    "test": "node --test 'src/**/*.test.ts'",
+    "start:schemas": "node src/schemas-demo.ts",
+    "start:blocks:claude": "node src/message-blocks-claude.ts",
+    "start:blocks:ollama": "node src/message-blocks-ollama.ts",
+    "start:results:claude": "node src/tool-results-claude.ts",
+    "start:results:ollama": "node src/tool-results-ollama.ts",
+    "start:chat:claude": "node src/chat-claude.ts",
+    "start:chat:ollama": "node src/chat-ollama.ts",
+    "start:fine-grained:claude": "node src/fine-grained-claude.ts",
+    "start:fine-grained:ollama": "node src/fine-grained-ollama.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@typesafe-ai/sdk": "^0.7.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4",
+    "zod": "^4.6.7"
+  }
+}

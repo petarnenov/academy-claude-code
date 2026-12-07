@@ -28,9 +28,11 @@ the same program against two providers, side by side:
 | [lesson-24](lesson-24) | Handling message blocks: send the tools, read the text, thinking and tool_use blocks of the reply, keep them all in the history, and the same with Ollama |
 | [lesson-25](lesson-25) | Sending tool results: run the tool calls, send the results back matched by id, and get the answer; several calls in one reply, and the same with Ollama |
 | [lesson-26](lesson-26) | Multi-turn conversations with tools: a loop that runs tools until the model answers, and a terminal chat that sets reminders end to end |
+| [lesson-29](lesson-29) | Fine-grained tool calling: stream tool input with `eager_input_streaming`, and handle invalid JSON before a tool runs |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
-code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16).
+code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
+covers lessons 27 and 28 (implementing multiple turns, using multiple tools).
 
 ## Requirements
 
@@ -56,7 +58,7 @@ make ollama          # run the lesson with Ollama Cloud
 ```
 
 Some lessons add their own targets, such as `make ag-ui` in lesson 7 or `make dataset` in
-lessons 11 to 19, or `make tools`, `make schemas`, `make blocks`, `make results`, `make chat` and `make test` in lessons 22 to 26; see the lesson's README.
+lessons 11 to 19, or `make tools`, `make schemas`, `make blocks`, `make results`, `make chat` and `make test` in lessons 22 to 26, or `make fine-grained` in lesson 29; see the lesson's README.
 
 ## Adding a lesson
 
