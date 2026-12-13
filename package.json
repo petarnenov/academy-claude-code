@@ -25,7 +25,7 @@
     "node": ">=24"
   },
   "workspaces": [
-    "lesson-*"
+    "building-with-the-claude-api/*/lesson-*"
   ],
   "scripts": {
     "typecheck": "npm run typecheck --workspaces --if-present"
