@@ -31,6 +31,7 @@ the same program against two providers, side by side:
 | [lesson-29](lesson-29) | Fine-grained tool calling: stream tool input with `eager_input_streaming`, and handle invalid JSON before a tool runs |
 | [lesson-30](lesson-30) | The text edit tool: inspect and edit local text files with Claude |
 | [lesson-31](lesson-31) | The web search tool: search the live web and cite sources with Claude and Ollama |
+| [lesson-32](lesson-32) | Introducing RAG: retrieve relevant handbook excerpts and answer with Claude or Ollama |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
@@ -47,6 +48,16 @@ covers lessons 27 and 28 (implementing multiple turns, using multiple tools).
   OLLAMA_API_KEY=...   # Ollama Cloud
   TYPESAFE_API_KEY=... # optional: Jev grader in lesson 11
   ```
+
+## Local text embeddings
+
+Lessons that use embeddings share the installed `qwen3-embedding:0.6b` model across
+their Claude and Ollama versions. The app calls `POST /api/embed` on the local Ollama
+server at `http://localhost:11434`. Run `ollama list` to check the installed model.
+Start the server with `ollama serve` if needed.
+
+`OLLAMA_API_KEY` is used by the Ollama Cloud demos. Local embedding requests use the
+local server. Run live model tests with Ollama.
 
 ## Usage
 
