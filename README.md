@@ -29,6 +29,8 @@ the same program against two providers, side by side:
 | [lesson-25](lesson-25) | Sending tool results: run the tool calls, send the results back matched by id, and get the answer; several calls in one reply, and the same with Ollama |
 | [lesson-26](lesson-26) | Multi-turn conversations with tools: a loop that runs tools until the model answers, and a terminal chat that sets reminders end to end |
 | [lesson-29](lesson-29) | Fine-grained tool calling: stream tool input with `eager_input_streaming`, and handle invalid JSON before a tool runs |
+| [lesson-30](lesson-30) | The text edit tool: inspect and edit local text files with Claude |
+| [lesson-31](lesson-31) | The web search tool: search the live web and cite sources with Claude and Ollama |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
