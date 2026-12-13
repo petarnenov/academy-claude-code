@@ -49,6 +49,7 @@ See the [repository README](../README.md#requirements) for setup.
 | --- | --- |
 | [lesson-32](rag-and-agentic-search/lesson-32/README.md) | Introducing RAG: retrieve relevant handbook excerpts and answer with Claude or Ollama |
 | [lesson-33](rag-and-agentic-search/lesson-33/README.md) | Text chunking strategies: compare character windows, Markdown sections, and sentence groups |
+| [lesson-34](rag-and-agentic-search/lesson-34/README.md) | Text embeddings: rank handbook chunks by meaning using local Ollama embeddings |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
