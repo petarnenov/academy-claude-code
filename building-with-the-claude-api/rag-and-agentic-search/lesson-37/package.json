@@ -1,0 +1,30 @@
+{
+  "name": "lesson-37",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 37",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/building-with-the-claude-api/rag-and-agentic-search/lesson-37#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "building-with-the-claude-api/rag-and-agentic-search/lesson-37"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:rag": "node src/rag-claude.ts",
+    "start:rag:ollama": "node src/rag-ollama.ts",
+    "typecheck": "tsc -p .",
+    "start:index": "node src/build-index.ts",
+    "start:retrieve": "node src/retrieve.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4"
+  }
+}
