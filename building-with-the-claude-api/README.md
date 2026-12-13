@@ -55,6 +55,12 @@ See the [repository README](../README.md#requirements) for setup.
 | [lesson-37](rag-and-agentic-search/lesson-37/README.md) | BM25 lexical search: rank handbook chunks by matching terms using SQLite FTS5 |
 | [lesson-38](rag-and-agentic-search/lesson-38/README.md) | Multi-index RAG: combine BM25 and vector search with reciprocal rank fusion |
 
+## Features of Claude
+
+| Lesson | Focus |
+| --- | --- |
+| [lesson-39](features-of-claude/lesson-39/README.md) | Extended thinking: compare effort levels and distinguish thinking metadata from the final answer |
+
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
 covers lessons 27 and 28 (implementing multiple turns, using multiple tools).

@@ -2,10 +2,11 @@
 
 TypeScript lessons from Claude Academy, with examples for Claude and Ollama.
 
-| Provider | Model | SDK | File |
-| --- | --- | --- | --- |
-| Anthropic | `claude-haiku-5-5` | `@anthropic-ai/sdk` | `src/claude.ts` |
-| Ollama Cloud | `gpt-oss:120b` | `ollama` | `src/ollama.ts` |
+| Role | Model | Runs on |
+| --- | --- | --- |
+| Answer generation | `claude-haiku-5-5` | Anthropic API |
+| Answer generation and live model tests | `gpt-oss:120b` / `gpt-oss:120b-cloud`, depending on the lesson | Ollama Cloud |
+| Text embeddings for both answer providers | `qwen3-embedding:0.6b` | Local Ollama |
 
 ## Courses
 
@@ -17,7 +18,7 @@ Lessons are organized as `<course>/<topic>/lesson-NN`. The course index lists th
 
 - Node.js 24+ (runs `.ts` files natively)
 - `make`
-- `.env` in the repo root:
+- For demos that call a cloud API, set the relevant key in the root `.env`:
 
   ```sh
   ANTHROPIC_API_KEY=...
@@ -46,8 +47,23 @@ make claude          # run the lesson with Claude
 make ollama          # run the lesson with Ollama Cloud
 ```
 
-Some lessons add their own targets, such as `make ag-ui` in lesson 7 or `make dataset` in
-lessons 11 to 19, or `make tools`, `make schemas`, `make blocks`, `make results`, `make chat` and `make test` in lessons 22 to 26, or `make fine-grained` in lesson 29; see the lesson's README.
+The [course index](building-with-the-claude-api/README.md) links to each lesson's README and its
+available targets.
+
+### RAG example
+
+[Lesson 38](building-with-the-claude-api/rag-and-agentic-search/lesson-38/README.md) combines
+BM25 and vector search. From the repository root, enter the lesson directory:
+
+```sh
+cd building-with-the-claude-api/rag-and-agentic-search/lesson-38
+make index
+make retrieve QUESTION="parcels"
+make rag-ollama
+```
+
+Indexing and retrieval use SQLite and the local embedding model. The final command calls
+Ollama Cloud to generate an answer from the retrieved excerpts.
 
 ## Adding a lesson
 
