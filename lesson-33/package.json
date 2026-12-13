@@ -1,0 +1,29 @@
+{
+  "name": "lesson-33",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 33",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/lesson-33#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "lesson-33"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:rag": "node src/rag-claude.ts",
+    "start:rag:ollama": "node src/rag-ollama.ts",
+    "typecheck": "tsc -p .",
+    "start:chunks": "node src/show-chunks.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4"
+  }
+}

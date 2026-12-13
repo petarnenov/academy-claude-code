@@ -32,6 +32,7 @@ the same program against two providers, side by side:
 | [lesson-30](lesson-30) | The text edit tool: inspect and edit local text files with Claude |
 | [lesson-31](lesson-31) | The web search tool: search the live web and cite sources with Claude and Ollama |
 | [lesson-32](lesson-32) | Introducing RAG: retrieve relevant handbook excerpts and answer with Claude or Ollama |
+| [lesson-33](lesson-33) | Text chunking strategies: compare character windows, Markdown sections, and sentence groups |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
