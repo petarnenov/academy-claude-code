@@ -53,6 +53,7 @@ See the [repository README](../README.md#requirements) for setup.
 | [lesson-35](rag-and-agentic-search/lesson-35/README.md) | The full RAG flow: build a reusable vector index, retrieve excerpts, and generate answers |
 | [lesson-36](rag-and-agentic-search/lesson-36/README.md) | Implementing the RAG flow: store vectors and source text in SQLite and retrieve the closest chunks |
 | [lesson-37](rag-and-agentic-search/lesson-37/README.md) | BM25 lexical search: rank handbook chunks by matching terms using SQLite FTS5 |
+| [lesson-38](rag-and-agentic-search/lesson-38/README.md) | Multi-index RAG: combine BM25 and vector search with reciprocal rank fusion |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
