@@ -1,0 +1,32 @@
+{
+  "name": "lesson-56",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Claude Code Academy - Lesson 56",
+  "homepage": "https://github.com/petarnenov/academy-claude-code/tree/main/building-with-the-claude-api/model-context-protocol/lesson-56#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/petarnenov/academy-claude-code.git",
+    "directory": "building-with-the-claude-api/model-context-protocol/lesson-56"
+  },
+  "author": "Petar Nenov (https://github.com/petarnenov)",
+  "license": "MIT",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "start:prompts": "node src/prompts-claude.ts",
+    "start:prompts:ollama": "node src/prompts-ollama.ts",
+    "test": "node --test",
+    "typecheck": "tsc -p ."
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
+    "@modelcontextprotocol/client": "^2.6.0",
+    "@modelcontextprotocol/server": "^2.6.0",
+    "dotenv": "^18.0.10",
+    "ollama": "^0.6.4",
+    "zod": "^4.6.7"
+  }
+}

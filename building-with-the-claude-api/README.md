@@ -64,6 +64,12 @@ See the [repository README](../README.md#requirements) for setup.
 | [lesson-41](features-of-claude/lesson-41/README.md) | PDF support: ask about text, a table and a chart in a PDF document |
 | [lesson-45](features-of-claude/lesson-45/README.md) | Prompt caching: reuse the tools and system prompt across requests and see what a change invalidates |
 
+## Model Context Protocol
+
+| Lesson | Focus |
+| --- | --- |
+| [lesson-56](model-context-protocol/lesson-56/README.md) | Prompts in the client: list an MCP server's prompts, fill in their arguments and send the messages to the model |
+
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
 covers lessons 27 and 28 (implementing multiple turns, using multiple tools).
