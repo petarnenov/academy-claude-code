@@ -60,6 +60,7 @@ See the [repository README](../README.md#requirements) for setup.
 | Lesson | Focus |
 | --- | --- |
 | [lesson-39](features-of-claude/lesson-39/README.md) | Extended thinking: compare effort levels and distinguish thinking metadata from the final answer |
+| [lesson-40](features-of-claude/lesson-40/README.md) | Image support: send an image with a question and compare a simple prompt with a step-by-step one |
 
 Lesson numbers follow the course. Lessons 9 and 10 (a quiz and the evaluation theory) have no
 code, and lesson 11 covers the whole evaluation section (course lessons 11 to 16). Lesson 26 also
