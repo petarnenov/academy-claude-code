@@ -6,7 +6,7 @@ TypeScript lessons from Claude Academy, with examples for Claude and Ollama.
 | --- | --- | --- |
 | Answer generation | `claude-haiku-5-5` | Anthropic API |
 | Answer generation and live model tests | `gpt-oss:120b` / `gpt-oss:120b-cloud`, depending on the lesson | Ollama Cloud |
-| Image input and live model tests in lesson 40 | `gemma4:31b` | Ollama Cloud |
+| Image and PDF page input and live model tests in lessons 40 and 41 | `gemma4:31b` | Ollama Cloud |
 | Text embeddings for both answer providers | `qwen3-embedding:0.6b` | Local Ollama |
 
 ## Courses
